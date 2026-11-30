@@ -4,26 +4,39 @@ module test_parallel_temp_conversions
     use pfunit
     implicit none
 
+    !> Bundles local temperature inputs and expected conversion outputs for an MPI test configuration.
     @testParameter
     type, extends(MPITestParameter) :: parallel_conversion_test_params
-        real, allocatable :: input_local_temps(:,:), expected_outputs_temps(:)
+        !> Input temperatures, with each column containing the values assigned to one MPI process.
+        real, allocatable :: input_local_temps(:,:)
+        !> Expected converted temperatures corresponding to the complete input set.
+        real, allocatable :: expected_outputs_temps(:)
     end type parallel_conversion_test_params
 
+    !> Represents one parameterized test case for parallel temperature conversion.
     @TestCase(constructor=parallel_conversion_test_case_constructor)
     type, extends(MPITestCase) :: parallel_conversion_test_case
+        !> Test parameters supplying this case's local inputs and expected outputs.
         type(parallel_conversion_test_params) :: params
     end type parallel_conversion_test_case
 
 contains
 
+    !> Constructs a parameterized test case from the supplied test parameters.
     function parallel_conversion_test_case_constructor(test_parameters) result(test_case)
+        !> Parameters containing the input temperatures and expected outputs.
         type(parallel_conversion_test_params), intent(in) :: test_parameters
+        !> The test case populated with the supplied parameters.
         type(parallel_conversion_test_case) :: test_case
+
         test_case%params = test_parameters
     end function parallel_conversion_test_case_constructor
 
+    !> Builds test parameters for Fahrenheit-to-Celsius conversion with 1, 2, and 4 MPI processes.
     function fahrenheit_to_celsius_parallel_test_suite() result(params)
+        !> The input and expected-output data for each process-count configuration.
         type(parallel_conversion_test_params), allocatable :: params(:)
+
         real, allocatable :: inputs(:), expected_outputs(:)
 
         allocate(params(3), inputs(8), expected_outputs(8))
@@ -51,8 +64,11 @@ contains
         params(3)%expected_outputs_temps = expected_outputs
     end function fahrenheit_to_celsius_parallel_test_suite
 
+    !> Builds test parameters for Celsius-to-Kelvin conversion with 1, 2, and 4 MPI processes.
     function celsius_to_kelvin_parallel_test_suite() result(params)
+        !> The input and expected-output data for each process-count configuration.
         type(parallel_conversion_test_params), allocatable :: params(:)
+
         real, allocatable :: inputs(:), expected_outputs(:)
 
         allocate(params(3), inputs(8), expected_outputs(8))
@@ -80,9 +96,12 @@ contains
         params(3)%expected_outputs_temps = expected_outputs
     end function celsius_to_kelvin_parallel_test_suite
 
+    !> Tests the parallel conversion of Fahrenheit temperatures to Celsius.
     @Test(testParameters={fahrenheit_to_celsius_parallel_test_suite()})
     subroutine test_fahrenheit_to_celsius_parallel(this)
+        !> The parameterized test case containing this process's inputs and expected outputs.
         class(parallel_conversion_test_case), intent(inout) :: this
+
         integer :: process_index
         real, allocatable :: actual(:)
 
@@ -96,8 +115,10 @@ contains
         @assertEqual(this%params%expected_outputs_temps, actual, tolerance=1e-4, message="Unexpected parallel Fahrenheit-to-Celsius results")
     end subroutine test_fahrenheit_to_celsius_parallel
 
+    !> Tests the parallel conversion of Celsius temperatures to Kelvin.
     @Test(testParameters={celsius_to_kelvin_parallel_test_suite()})
     subroutine test_celsius_to_kelvin_parallel(this)
+        !> The parameterized test case containing this process's inputs and expected outputs.
         class(parallel_conversion_test_case), intent(inout) :: this
         integer :: process_index
         real, allocatable :: actual(:)
