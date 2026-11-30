@@ -10,10 +10,16 @@
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/LICENSE.html</loc>
   </url>
   <url>
+    <loc>https://carpentries-incubator.github.io/fortran-unit-testing/aio.html</loc>
+  </url>
+  <url>
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/appendix.html</loc>
   </url>
   <url>
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/citation.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/fortran-unit-testing/images.html</loc>
   </url>
   <url>
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/index.html</loc>
@@ -28,16 +34,28 @@
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/instructor/LICENSE.html</loc>
   </url>
   <url>
+    <loc>https://carpentries-incubator.github.io/fortran-unit-testing/instructor/aio.html</loc>
+  </url>
+  <url>
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/instructor/appendix.html</loc>
   </url>
   <url>
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/instructor/citation.html</loc>
   </url>
   <url>
+    <loc>https://carpentries-incubator.github.io/fortran-unit-testing/instructor/images.html</loc>
+  </url>
+  <url>
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/instructor/index.html</loc>
   </url>
   <url>
+    <loc>https://carpentries-incubator.github.io/fortran-unit-testing/instructor/instructor-notes.html</loc>
+  </url>
+  <url>
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/instructor/integrating-with-build-systems.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/fortran-unit-testing/instructor/key-points.html</loc>
   </url>
   <url>
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/instructor/parameterising-pfunit-tests.html</loc>
@@ -61,7 +79,13 @@
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/instructor/writing-your-first-unit-test.html</loc>
   </url>
   <url>
+    <loc>https://carpentries-incubator.github.io/fortran-unit-testing/instructor-notes.html</loc>
+  </url>
+  <url>
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/integrating-with-build-systems.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/fortran-unit-testing/key-points.html</loc>
   </url>
   <url>
     <loc>https://carpentries-incubator.github.io/fortran-unit-testing/parameterising-pfunit-tests.html</loc>
